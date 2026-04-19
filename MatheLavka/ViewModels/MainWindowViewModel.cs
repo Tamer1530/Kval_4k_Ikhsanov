@@ -91,7 +91,6 @@ namespace MatheLavka.ViewModels
         private async Task EditAsync()
         {
             if (SelectedService == null) return;
-            // Создаём копию
             var copy = new Service
             {
                 Id = SelectedService.Id,

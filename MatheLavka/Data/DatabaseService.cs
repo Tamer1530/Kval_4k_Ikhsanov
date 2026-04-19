@@ -7,7 +7,6 @@ namespace MatheLavka.Services
 {
     public class DatabaseService
     {
-        // ЗАМЕНИТЕ ПАРОЛЬ
         private readonly string _conn = "Host=localhost;Port=5432;Database=kval;Username=postgres;Password=local";
 
         public List<Service> GetServices(int page, int pageSize, out int total)

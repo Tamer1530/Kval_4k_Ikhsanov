@@ -9,8 +9,7 @@ namespace MatheLavka.Views
         public ServiceDialog()
         {
             InitializeComponent();
-            // DataContext должен быть установлен извне!
-            // Обработчики кнопок привязываем после установки DataContext
+
         }
 
         protected override void OnDataContextChanged(EventArgs e)
