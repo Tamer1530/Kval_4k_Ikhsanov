@@ -1,0 +1,22 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:MatheLavka.ViewModels"
+        x:Class="MatheLavka.Views.ServiceDialog"
+        x:DataType="vm:ServiceDialogViewModel"
+        Title="Услуга" Width="400" Height="350"
+        WindowStartupLocation="CenterOwner" CanResize="False">
+    <Grid Margin="15" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+        <TextBlock Grid.Row="0" Text="Название:"/>
+        <TextBox Grid.Row="1" Text="{Binding Service.Name}" />
+        <TextBlock Grid.Row="2" Text="Описание:"/>
+        <TextBox Grid.Row="3" Text="{Binding Service.Description}" Height="80" AcceptsReturn="True"/>
+        <TextBlock Grid.Row="4" Text="Цена:"/>
+        <TextBox Grid.Row="5" Text="{Binding Service.Price}" />
+        <TextBlock Grid.Row="6" Text="Коллекция:"/>
+        <ComboBox Grid.Row="7" ItemsSource="{Binding Collections}" SelectedItem="{Binding Service.Collection}" />
+        <StackPanel Grid.Row="8" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="10">
+            <Button Content="OK" x:Name="OkButton" Width="80"/>
+            <Button Content="Отмена" x:Name="CancelButton" Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>

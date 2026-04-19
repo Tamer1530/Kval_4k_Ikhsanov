@@ -1,0 +1,42 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:MatheLavka.ViewModels"
+        x:Class="MatheLavka.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Лавка Матье"
+        Width="950" Height="650"
+        WindowStartupLocation="CenterScreen"
+        CanResize="False"
+        Icon="/Assets/mathe.ico">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="10">
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="10">
+            <Button Content="Добавить" Command="{Binding AddCommand}"/>
+            <Button Content="Изменить" Command="{Binding EditCommand}"/>
+            <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+            <Button Content="Сортировка А-Я" Command="{Binding SortCommand}"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" 
+                  ItemsSource="{Binding Services}" 
+                  SelectedItem="{Binding SelectedService}"
+                  AutoGenerateColumns="False" 
+                  IsReadOnly="True"
+                  SelectionMode="Single"
+                  x:CompileBindings="False">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="60"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="250"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="100"/>
+                <DataGridTextColumn Header="Коллекция" Binding="{Binding Collection}" Width="120"/>
+                <DataGridTextColumn Header="Обновлено" Binding="{Binding UpdatedAt, StringFormat=\{0:dd.MM.yyyy HH:mm\}}" Width="150"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Spacing="15">
+            <Button Content="◀ Назад" Command="{Binding PrevCommand}"/>
+            <TextBlock Text="{Binding PageInfo}" VerticalAlignment="Center"/>
+            <Button Content="Вперёд ▶" Command="{Binding NextCommand}"/>
+        </StackPanel>
+    </Grid>
+</Window>
